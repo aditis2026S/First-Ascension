@@ -154,4 +154,21 @@ public class LinkedQueueTest
         assertEquals("again", strQueue.peek());
     }
     
+    @Test
+    public void testFIFO()
+    {
+        LinkedQueue<String> queue = new LinkedQueue<String>();
+
+        queue.enqueue("Jester");
+        queue.enqueue("Blob");
+        queue.enqueue("Phoenix");
+
+        assertEquals(3, queue.size());
+
+        assertEquals("Jester", queue.dequeue());
+        assertEquals("Blob", queue.dequeue());
+        assertEquals("Phoenix", queue.dequeue());
+
+        assertTrue(queue.isEmpty());
+    }
 }
