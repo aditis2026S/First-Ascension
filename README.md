@@ -52,6 +52,7 @@ the addition of new abillities and moves would be implemented by Kevin or Aditi.
 | Class | Team Member | Contribution |
 |---|---|---|
 | Character.java | Ayomide | Created and implemented |
+| Node.java | Ayomide | Created and implmented |
 | LinkedQueue.java | Ayomide | Created and implemented |
 | Player.java | Kevin | Created and implemented |
 | CharacterCatalog.java | Aditi | Created and implemented |
@@ -127,7 +128,7 @@ dies, and showcase any bad inputs.
 |---|---|---|
 | CharacterTest.java | Ayomide | Created and implemented |
 | LinkedQueueTest.java | Ayomide | Created and implemented |
-| Node.java | Ayomide | Created and implemented |
+| NodeTest.java | Ayomide | Created and implemented |
 | PlayerTest.java | Kevin | Created and implemented |
 | CharacterCatalogTest.java | Aditi | Created and implemented |
 | BattleManagerTest.java | Aditi | Created and implemented |
