@@ -1,0 +1,46 @@
+Throughout the development of First Ascension, some aspects of our original 
+specification changed as we began implementing and testing the game. Our 
+original plan was to create a two-player turn-based battle game where each 
+player selects a team of three characters, and the characters fight in FIFO 
+order using a LinkedQueue. We were able to maintain most of these original 
+requirements. We kept the team selection, locking teams, turn-based combat, 
+and removing defeated characters from the queue. One change we did make is 
+adding the option to randomize your team instead of manually choosing which 
+character you want, and this was one of our stretch goals.
+
+Compared to Week 10, my understanding of separation of concerns has improved 
+significantly. At first, I thought separation of concerns exists just to 
+organize code into different classes. Now, I understand that this is for 
+ensuring what the role of each class is and that different parts of a program 
+can work together without depending too heavily on one another. For example, 
+the Character class manages individual character attributes, the Player class 
+manages teams, and the BattleManager handles the combat logic. With all these 
+classes, the GameView class displays the information, and GameController handles 
+the game altogether, connecting each of the classes.
+
+Adding the D4 design revealed that it was flexible to our design while
+substantially impacting the game play. Since we already had methods for adding 
+characters to a player's team, we mainly needed to modify the GameController 
+and GameView classes to implement random selection. If I were starting over, 
+I would consider creating a separate helper or strategy class for character 
+selection. This would make it easier to add other selection methods in the 
+future without putting too much responsibility in the GameController.
+
+Overall, the MVC helped with organizing the project by separating the game logic 
+from the user interface. This helped with changing the way information was 
+displayed without affecting the other classes that were involved with game 
+logic. However, MVC sometimes made implementation more complicated because 
+multiple classes needed to communicate with each other. Connecting the 
+controller, view, and model required additional planning, and sometimes a 
+change in one class meant that we also had to adjust another class.
+
+Across the three projects, our use of GenAI became more focused on understanding 
+and improving our code rather than simply generating it. From the beginning
+we used Gen AI to come up with ideas on how to organize our project. In more 
+recent projects, we used AI to help implement and organize our code, along with
+checking for errors that occur during the developmental process. During 
+Deliverable 4, we used it more for implementing and organizing test cases, 
+troubleshooting project configuration errors, and figuring out how to add 
+random character selection. By the final deliverable, we also used it to 
+help connect classes, understand the attack formula, and identify possible 
+issues in our program.
