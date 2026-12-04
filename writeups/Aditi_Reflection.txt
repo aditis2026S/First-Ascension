@@ -1,0 +1,27 @@
+Throughout the development of First Ascension, some aspects of our original 
+specification changed as we began implementing and testing the game. Our 
+original plan was to create a two-player turn-based battle game where each 
+player selects a team of three characters, and the characters fight in FIFO 
+order using a LinkedQueue. We were able to maintain most of these original 
+requirements. We kept the team selection, locking teams, turn-based combat, 
+and removing defeated characters from the queue. One change we did make is 
+adding the option to randomize your team instead of manually choosing which 
+character you want, and this was one of our stretch goals.
+
+Compared to Week 10, my understanding of separation of concerns has improved 
+significantly. At first, I thought separation of concerns exists just to 
+organize code into different classes. Now, I understand that this is for 
+ensuring what the role of each class is and that different parts of a program 
+can work together without depending too heavily on one another. For example, 
+the Character class manages individual character attributes, the Player class 
+manages teams, and the BattleManager handles the combat logic. With all these 
+classes, the GameView class displays the information, and GameController handles 
+the game altogether, connecting each of the classes.
+
+Overall, the MVC helped with organizing the project by separating the game logic 
+from the user interface. This helped with changing the way information was 
+displayed without affecting the other classes that were involved with game 
+logic. However, MVC sometimes made implementation more complicated because 
+multiple classes needed to communicate with each other. Connecting the 
+controller, view, and model required additional planning, and sometimes a 
+change in one class meant that we also had to adjust another class.
