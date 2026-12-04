@@ -1,0 +1,29 @@
+Our design was able to withstand that challenge. The player continues forming his/her trio, locking the trio, 
+and fighting using the first-in-first-out strategy in the LinkedQueue where the defeated character leaves the front of the queue to proceed to the next phase. 
+The only modification was introduced was the element of randomness in selecting the team. It was a stretch goal that we decided to put aside until we completed the
+spec and so introducing it in the later deliverables proved just how much flexibility there was left.
+
+Initially, I viewed separation of concerns as a means of putting code in clean classes.
+Finally, by the end of the project, separation of concerns had become the process of defining what responsibilities 
+each class has so that a class would have one reason to change while the rest of the program would not care about what is happening inside the class. 
+For instance, Character owns stats and health, Player owns the team and its lock status, and BattleManager owns battle rules in our game. 
+GameView has responsibility of only printing and getting input, while GameController ties the whole program together. When writing a test plan for each class, 
+it became clear why this was necessary, 
+since most of the classes were testable without the rest of the game set up.
+
+Random selection required almost no new development effort since Player already had mechanisms for creating characters, 
+rejecting duplicates, and declining to add the fourth character. The bulk of changes were done in GameController and GameView, and the rules 
+governing the model did not change. The validation criteria were equally applicable regardless of whether the character was selected manually or automatically. 
+If I were beginning from scratch again, I would have created two different strategies, 
+or classes, for character selection – one that handles manual selection and one that handles random selection.
+
+However, the primary advantage of the MVC pattern is that the way the information is presented does not need to be altered, while 
+keeping the rules of the game intact. Also, it allows us to define clear spots for implementing validation by having input validation performed in the controller, 
+while the rule validation is done in the model. The disadvantage of this pattern is the necessity for collaboration, which means that there should be an agreement between the 
+controller, view, and model classes about their interactions and when one of them makes calls to another.
+
+At the start, we used GenAI mainly to generate ideas, such as how a queue could fit into a game and how to organize our classes and methods. 
+In the middle of the project, we used it to suggest test cases and to review our design for logic gaps, and we reviewed and revised every suggestion to fit our requirements. 
+In the later deliverables, our use shifted toward understanding and troubleshooting. We asked it to help organize our tests, track down project configuration errors, 
+work out how to add random selection, connect our classes, understand the attack formula, and spot possible issues. Over time, 
+it became less a tool for producing code and more a tool for checking and explaining what we had already written.
